@@ -92,15 +92,15 @@ def stats(D,th,nar):
     n4=[(D['stars'],'stars'),(D['repos'],'public repos'),(cur,'day streak now'),(best,'day best streak')]
     if not nar:
         w,h=1184,440
-        b=t(44,118,f"{D['total']:,}",92,c['ink'],700,extra='letter-spacing="-4"')+t(46,154,'contributions so far',22,c['mut'])
+        b=big(44,118,f"{D['total']:,}",84,c['ink'])+t(46,154,'contributions so far',22,c['mut'])
         for i,(v,l) in enumerate(n4):
-            x=46+(i%2)*200; y=224+(i//2)*76; b+=t(x+44,y,v,36,c['ink'],700)+t(x+44,y+25,l,17,c['mut']); b+=st(x,y-27,1.25,YEL if th=='dark' else '#E5A400') if i==0 else flame(x+1,y-30,1.25) if i==2 else f'<path d="M{x+2} {y-26}h26v30l-13-8-13 8z" fill="{VIO}"/>' if i==1 else f'<path d="M{x+2} {y-24}h26v10a13 13 0 0 1-26 0zM{x+12} {y-4}h6v8h-6z" fill="{CYA}"/>'
-        b+=t(500,72,'Last 12 months',22,c['ink'],700)+bars(496,110,644,178,17)+langs(46,356,1092,18,6)
+            x=46+(i%2)*200; y=224+(i//2)*76; b+=big(x+44,y,str(v),33,c['ink'])+t(x+44,y+25,l,17,c['mut']); b+=st(x,y-27,1.25,YEL if th=='dark' else '#E5A400') if i==0 else flame(x+1,y-30,1.25) if i==2 else f'<path d="M{x+2} {y-26}h26v30l-13-8-13 8z" fill="{VIO}"/>' if i==1 else f'<path d="M{x+2} {y-24}h26v10a13 13 0 0 1-26 0zM{x+12} {y-4}h6v8h-6z" fill="{CYA}"/>'
+        b+=big(500,72,'Last 12 months',22,c['ink'])+bars(496,110,644,178,17)+langs(46,356,1092,18,6)
     else:
-        w,h=584,900; b=t(32,108,f"{D['total']:,}",96,c['ink'],700,extra='letter-spacing="-4"')+t(34,148,'contributions so far',26,c['mut'])
+        w,h=584,900; b=big(32,108,f"{D['total']:,}",88,c['ink'])+t(34,148,'contributions so far',26,c['mut'])
         for i,(v,l) in enumerate(n4):
-            x=34+(i%2)*270; y=226+(i//2)*96; b+=t(x+50,y,v,44,c['ink'],700)+t(x+50,y+30,l,22,c['mut']); b+=st(x,y-32,1.5,YEL if th=='dark' else '#E5A400') if i==0 else flame(x+1,y-35,1.5) if i==2 else f'<path d="M{x+2} {y-30}h30v35l-15-9-15 9z" fill="{VIO}"/>' if i==1 else f'<path d="M{x+2} {y-28}h30v12a15 15 0 0 1-30 0zM{x+13} {y-4}h8v9h-8z" fill="{CYA}"/>'
-        b+=t(34,430,'Last 12 months',27,c['ink'],700)+bars(28,474,528,180,22)+langs(34,732,516,22,2)
+            x=34+(i%2)*270; y=226+(i//2)*96; b+=big(x+50,y,str(v),40,c['ink'])+t(x+50,y+30,l,22,c['mut']); b+=st(x,y-32,1.5,YEL if th=='dark' else '#E5A400') if i==0 else flame(x+1,y-35,1.5) if i==2 else f'<path d="M{x+2} {y-30}h30v35l-15-9-15 9z" fill="{VIO}"/>' if i==1 else f'<path d="M{x+2} {y-28}h30v12a15 15 0 0 1-30 0zM{x+13} {y-4}h8v9h-8z" fill="{CYA}"/>'
+        b+=big(34,430,'Last 12 months',26,c['ink'])+bars(28,474,528,180,22)+langs(34,732,516,22,2)
     return wrap(w,h,'GitHub numbers',css,f'<rect width="{w}" height="{h}" rx="20" fill="{c["bg"]}"/>{b}',f"{D['total']} contributions, {D['stars']} stars, {D['repos']} public repos, {cur} day streak now, {best} day best streak. Languages: "+', '.join(f'{n} {v*100:.0f}%' for n,v in top))
 if __name__=='__main__':
     smp='--sample' in sys.argv; A=[a for a in sys.argv[1:] if a!='--sample']; D=sample() if smp else fetch(A[0]); out=A[-1]; os.makedirs(out,exist_ok=True)

@@ -56,8 +56,8 @@ def hero(th,nar):
     ls='letter-spacing="-2.6"'
     if nar: X,Y=44,190; L=('Mahmoud Ali builds','the systems','companies run on.'); fs=70
     else: X,Y=56,178; L=('Mahmoud Ali','builds the systems','companies run on.'); fs=68
-    tx=''.join(t(X,Y+i*72,s,fs,c['tx'],700,extra=ls) for i,s in enumerate(L)); y=Y+2*72+(58 if nar else 56)
-    fz=32 if nar else 28; tx+=t(X+2,y,'Full-stack software engineer for',fz,c['tx'])
+    fs=fit(L,640 if nar else 560,76 if nar else 72); tx=''.join(big(X,Y+i*72,s,fs,c['tx']) for i,s in enumerate(L)); y=Y+2*72+(58 if nar else 56)
+    fz=32 if nar else 28; tx+=acc(X+2,y,'Full-stack software engineer for',fz+5,YEL if th=='dark' else c['tx'])
     tx+=term
     d=f'<defs><clipPath id="r"><rect width="{w}" height="{h}" rx="20"/></clipPath><clipPath id="c"><circle r="{r}"/></clipPath><mask id="k">{pic}</mask></defs>'
     return wrap(w,h,'Mahmoud Ali builds the systems companies run on',css,d+f'<g clip-path="url(#r)"><rect width="{w}" height="{h}" fill="{c["bg"]}"/>{M}{pic}{lens}{lg}{tx}</g>','Full-stack software engineer for '+', '.join(WORDS))
@@ -90,7 +90,7 @@ def build(nar):
     pos=[(0,0),(600,0),(900,0),(0,276),(300,276),(600,276)] if not nar else [(0,0),(0,276),(300,276),(0,552),(300,552),(0,828)]
     w,h=(1184,536) if not nar else (584,1088); b=''
     for i,((f,tw),(x,y)) in enumerate(zip(S,pos)):
-        art,title,tc=f(); b+=f'<g transform="translate({x} {y})" clip-path="url(#b{tw})">{art}{t(24,236,title,27,tc,700,extra=chr(108)+"etter-spacing=\"-.5\"")}</g>'
+        art,title,tc=f(); b+=f'<g transform="translate({x} {y})" clip-path="url(#b{tw})">{art}{big(24,236,title,26,tc)}</g>'
     css='''.er{animation:er 6s infinite}@keyframes er{0%,22%{opacity:.28}25%,100%{opacity:0}}
 .eb{transform-origin:50% 100%;animation:eb 4s ease-in-out infinite alternate}@keyframes eb{from{transform:scaleY(.45)}to{transform:scaleY(1)}}
 .qs{animation:qs 3s ease-in-out infinite alternate}@keyframes qs{to{transform:translateY(87px)}}
@@ -127,7 +127,7 @@ def learn(nar):
     S=[l_int,l_rag,l_age,l_wf]; w,h=(1184,260) if not nar else (584,536); b=''
     for i,f in enumerate(S):
         x,y=(i*300,0) if not nar else ((i%2)*300,(i//2)*276); art,title,tc=f()
-        b+=f'<g transform="translate({x} {y})" clip-path="url(#q)">{art}{t(24,236,title,27,tc,700,extra=chr(108)+"etter-spacing=\"-.5\"")}</g>'
+        b+=f'<g transform="translate({x} {y})" clip-path="url(#q)">{art}{big(24,236,title,26,tc)}</g>'
     css='''.a1{animation:a1 6s infinite}@keyframes a1{0%,4%{opacity:0}8%,92%{opacity:1}98%,100%{opacity:0}}
 .a2{animation:a2 6s cubic-bezier(.16,1,.3,1) infinite}@keyframes a2{0%,30%{opacity:0;transform:translateY(24px)}42%,92%{opacity:1;transform:none}98%,100%{opacity:0}}
 .rs{transform:translateX(112px);animation:rs 6s cubic-bezier(.65,0,.35,1) infinite}@keyframes rs{0%,6%{transform:none}18%,22%{transform:translateX(168px)}36%,90%{transform:translateX(112px)}100%{transform:none}}
@@ -150,11 +150,11 @@ def exp(nar):
     if not nar:
         w,h=1184,372; P=[]
         for i,(co,ro,da,li,f) in enumerate(J):
-            x=i*296; y=178-i*38; b+=f'<path d="M{x} {h}V{y}h296V{h}z" fill="{f}"/>'+t(x+22,y+44,co,28,K,700,extra='letter-spacing="-.5"')+t(x+22,y+74,ro,20,K,700)+t(x+22,y+102,da,19,K)+t(x+22,y+146,li[0],20,K)+t(x+22,y+172,li[1],20,K); P.append((x+240,y))
+            x=i*296; y=178-i*38; b+=f'<path d="M{x} {h}V{y}h296V{h}z" fill="{f}"/>'+big(x+22,y+44,co,28,K)+t(x+22,y+74,ro,20,K,700)+t(x+22,y+102,da,19,K)+t(x+22,y+146,li[0],20,K)+t(x+22,y+172,li[1],20,K); P.append((x+240,y))
     else:
         w,h=584,840; P=[]
         for i,(co,ro,da,li,f) in enumerate(J):
-            y=70+i*192; ww=[416,472,528,584][i]; b+=f'<rect y="{y}" width="{ww}" height="192" fill="{f}"/>'+t(24,y+44,co,31,K,700,extra='letter-spacing="-.5"')+t(24,y+76,ro,23,K,700)+t(24,y+106,da,22,K)+t(24,y+146,li[0],22,K)+t(24,y+174,li[1],22,K); P.append((ww-46,y))
+            y=70+i*192; ww=[416,472,528,584][i]; b+=f'<rect y="{y}" width="{ww}" height="192" fill="{f}"/>'+big(24,y+44,co,31,K)+t(24,y+76,ro,23,K,700)+t(24,y+106,da,22,K)+t(24,y+146,li[0],22,K)+t(24,y+174,li[1],22,K); P.append((ww-46,y))
         P=[(P[0][0],70)]+[(p[0],p[1]) for p in P[1:]]
     kf='@keyframes tk{'; 
     for i,(x,y) in enumerate(P):
@@ -198,7 +198,7 @@ def keys(th,nar):
                 lab=t(x+kw/2,y+96,v[1],15,'#0B1A2A' if th=='light' else '#FFFFFF',700,'middle',f'class="gt" style="animation-delay:{dl:.2f}s"')
                 b+=base+f'<g class="k" style="animation-delay:{dl:.2f}s"><rect x="{x+4}" y="{y}" width="{kw-8}" height="78" rx="13" fill="{"#F7FAFD" if th=="light" else "#16304B"}"/>{face}</g>'+lab
             elif typ=='L':
-                nme,col,_=GR[g]; b+=f'<rect x="{x}" y="{y+6}" width="{kw}" height="{H-12}" rx="14" fill="{col}" opacity=".55"/><g class="k" style="animation-delay:{dl:.2f}s"><rect x="{x}" y="{y}" width="{kw}" height="{H-20}" rx="14" fill="{col}"/>'+(t(x+18,y+54,nme,27,K,700,extra='letter-spacing="-.5"') if u>1 else t(x+kw/2,y+53,nme,20,K,700,'middle'))+'</g>'
+                nme,col,_=GR[g]; b+=f'<rect x="{x}" y="{y+6}" width="{kw}" height="{H-12}" rx="14" fill="{col}" opacity=".55"/><g class="k" style="animation-delay:{dl:.2f}s"><rect x="{x}" y="{y}" width="{kw}" height="{H-20}" rx="14" fill="{col}"/>'+(big(x+18,y+54,nme,26,K) if u>1 else big(x+kw/2,y+52,nme,17,K,'text-anchor="middle"'))+'</g>'
             else:
                 b+=f'<rect x="{x}" y="{y+6}" width="{kw}" height="{H-12}" rx="14" fill="{DEEP}"/><g class="k" style="animation-delay:{dl:.2f}s"><rect x="{x}" y="{y}" width="{kw}" height="{H-20}" rx="14" fill="{BLUE}"/>{mark(x+kw/2-.5*.17*1055,y+9,.17,K,list(logo))}</g>'
             x+=u*U
@@ -207,25 +207,38 @@ def keys(th,nar):
 
 # ---------- creator strip ----------
 R_=[2,3,4,6,1,7,9,12]
+FR=['#17395C',COR,VIO,'#FFFFFF',DEEP,CYA,K,GRN]   # one frame color per video
 def creator(nar):
-    w,h=(1184,380) if not nar else (584,640); cw,ch=172,229; g=16; span=len(R_)*(cw+g)
-    im=''.join(f'<image href="data:image/webp;base64,{b64(f"r{r}.webp")}" x="{i*(cw+g)}" width="{cw}" height="{ch}" clip-path="url(#v{i})"/>' for i,r in enumerate(R_))
-    defs=''.join(f'<clipPath id="v{i}"><rect x="{i*(cw+g)}" width="{cw}" height="{ch}" rx="12"/></clipPath>' for i in range(len(R_)))
+    w,h=(1184,380) if not nar else (584,640); cw,ch=172,229; pd=9; chin=34; fw,fh=cw+2*pd,ch+pd+chin; g=20; span=len(R_)*(fw+g); im=''
+    for i,r in enumerate(R_):
+        x=i*(fw+g); f=FR[i]; on=K if f in(COR,VIO,'#FFFFFF',CYA,GRN) else '#FFFFFF'; y=pd+ch+chin/2
+        im+=(f'<rect x="{x}" width="{fw}" height="{fh}" rx="20" fill="{f}"/><image href="data:image/webp;base64,{b64(f"r{r}.webp")}" x="{x+pd}" y="{pd}" width="{cw}" height="{ch}" clip-path="url(#v{i})"/>'
+             f'<path d="M{x+18} {y-8}l14 8-14 8z" fill="{on}" stroke="{on}" stroke-width="2" stroke-linejoin="round"/><rect x="{x+44}" y="{y-3}" width="126" height="6" rx="3" fill="{on}" opacity=".3"/><rect class="pg f" style="animation-delay:{-i*1.7:.1f}s" x="{x+44}" y="{y-3}" width="126" height="6" rx="3" fill="{on}"/>')
+    defs=''.join(f'<clipPath id="v{i}"><rect x="{i*(fw+g)+pd}" y="{pd}" width="{cw}" height="{ch}" rx="12"/></clipPath>' for i in range(len(R_)))
     so=json.loads(raw('social.json')); soc=lambda x,y:''.join(f'<g transform="translate({x+i*58} {y})"><rect width="46" height="46" rx="12" fill="{K}"/><path transform="translate(11 11)" d="{so[k]}" fill="{YEL}"/></g>' for i,k in enumerate(('instagram','tiktok','youtube')))
-    if not nar: tx=''.join(t(44,104+i*50,s,46,K,700,extra='letter-spacing="-1.6"') for i,s in enumerate(('I also teach','programming','and AI in Arabic')))+soc(44,244)+t(44,328,'@mahmoudalitech',23,K,700); strip='translate(520 10) rotate(5)'; clip=f'<rect x="470" y="-20" width="740" height="420"/>'; sy=62
-    else: tx=''.join(t(36,74+i*54,s,50,K,700,extra='letter-spacing="-1.6"') for i,s in enumerate(('I also teach','programming and AI','in Arabic')))+soc(36,210)+t(224,242,'@mahmoudalitech',27,K,700); strip='translate(-40 300) rotate(4)'; clip='<rect y="270" width="584" height="380"/>'; sy=20
-    css=f'.mq{{animation:mq 38s linear infinite}}@keyframes mq{{to{{transform:translateX({-span}px)}}}}'
-    return wrap(w,h,'I also teach programming and AI in Arabic',css,f'<defs>{defs}<clipPath id="r"><rect width="{w}" height="{h}" rx="20"/></clipPath><clipPath id="z">{clip}</clipPath></defs><g clip-path="url(#r)"><rect width="{w}" height="{h}" fill="{YEL}"/><g clip-path="url(#z)"><g transform="{strip}"><g transform="translate(0 {sy})"><g class="mq"><g id="a">{im}</g><use href="#a" x="{span}"/></g></g></g></g>{tx}</g>','@mahmoudalitech on Instagram, TikTok and YouTube')
+    L=('programming','and AI in Arabic')
+    if not nar: z=fit(L,392,54); tx=acc(44,88,'I also teach',46,K)+''.join(big(44,150+i*52,s,z,K) for i,s in enumerate(L))+soc(44,244)+t(44,328,'@mahmoudalitech',23,K,700); vx,vw,sy=470,714,(h-fh)/2
+    else: z=fit(L,510,60); tx=acc(36,70,'I also teach',48,K)+''.join(big(36,130+i*62,s,z,K) for i,s in enumerate(L))+soc(36,226)+t(224,258,'@mahmoudalitech',27,K,700); vx,vw,sy=0,584,328
+    fade=.13 if not nar else .1
+    css=f'.mq{{animation:mq 48s linear infinite}}@keyframes mq{{to{{transform:translateX({-span}px)}}}}.pg{{transform-origin:0 50%;animation:pg 13.6s linear infinite}}@keyframes pg{{from{{transform:scaleX(0)}}}}'
+    return wrap(w,h,'I also teach programming and AI in Arabic',css,f'<defs>{defs}<clipPath id="r"><rect width="{w}" height="{h}" rx="20"/></clipPath><linearGradient id="fg"><stop offset="0" stop-color="#000"/><stop offset="{fade}" stop-color="#fff"/><stop offset="{1-fade}" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="z" maskUnits="userSpaceOnUse" x="{vx}" y="0" width="{vw}" height="{h}"><rect x="{vx}" width="{vw}" height="{h}" fill="url(#fg)"/></mask></defs><g clip-path="url(#r)"><rect width="{w}" height="{h}" fill="{YEL}"/><g mask="url(#z)"><g transform="translate({vx+20} {sy:.0f})"><g class="mq"><g id="a">{im}</g><use href="#a" x="{span}"/></g></g></g>{tx}</g>','@mahmoudalitech on Instagram, TikTok and YouTube')
 
 # ---------- closing ----------
 def end(nar):
     w,h=(1184,250) if not nar else (584,430)
     lg=lambda x,y,s:f'<g transform="translate({x} {y}) scale({s})" fill="{W_}"><g class="bl"><path d="{logo["bracket-open"]}"/></g>'+''.join(f'<path d="{logo[p]}"/>' for p in MP)+f'<g class="br"><path d="{logo["slash"]}"/><path d="{logo["bracket-close"]}"/></g></g>'
     ar=lambda x,y,s,a:t(x,y,'كن ذو هدف',s,YEL,700,a,'style="font-family:F,Fustat,sans-serif" direction="rtl"')
-    if not nar: b=t(48,98,'Thanks for visiting.',46,W_,700,extra='letter-spacing="-1.4"')+t(48,152,"Let's build something together.",46,W_,700,extra='letter-spacing="-1.4"')+ar(48,206,32,'end')+lg(800,58,.32)
-    else: b=''.join(t(36,72+i*54,s,47,W_,700,extra='letter-spacing="-1.4"') for i,s in enumerate(('Thanks for visiting.',"Let's build",'something together.')))+ar(36,236,34,'end')+lg(130,268,.31)
+    if not nar: L=("Let’s build",'something together.'); z=fit(L,680,54); b=acc(48,62,'Thanks for visiting',38,YEL)+''.join(big(48,130+i*52,s,z,W_) for i,s in enumerate(L))+ar(48,226,28,'end')+lg(800,58,.32)
+    else: L=("Let’s build",'something together.'); z=fit(L,512,56); b=acc(36,66,'Thanks for visiting',42,YEL)+''.join(big(36,140+i*50,s,z,W_) for i,s in enumerate(L))+ar(36,236,34,'end')+lg(130,268,.31)
     css='.bl{animation:bl 3s cubic-bezier(.65,0,.35,1) infinite alternate}@keyframes bl{to{transform:translateX(-38px)}}.br{animation:br 3s cubic-bezier(.65,0,.35,1) infinite alternate}@keyframes br{to{transform:translateX(38px)}}'
     return wrap(w,h,"Thanks for visiting. Let's build something together.",css,f'<rect width="{w}" height="{h}" rx="20" fill="#17395C"/>{b}','كن ذو هدف')
+
+# ---------- section titles: accent word + big word ----------
+TITLES=[('build','What I','build'),('work',"Where I’ve",'worked'),('tools','What I','work with'),('learn','What I’m','learning now'),('github','My year','on GitHub'),('creator','And when I','teach'),('together',"Let’s",'work together')]
+def title(k,a,b,th):
+    c='#0E2238' if th=='light' else '#FFFFFF'; ac=DEEP if th=='light' else YEL; z=46; az=36
+    w1=width(SF,a,az*SK); x=round(w1+16); w=round(x+width(DF,b,z,DTR)+10)
+    return w,wrap(w,72,f'{a} {b}','',acc(2,50,a,az,ac)+big(x,50,b,z,c))
 
 # ---------- contact buttons ----------
 def buttons():
@@ -242,3 +255,5 @@ if __name__=='__main__':
     for nar in (0,1):
         s='-mobile' if nar else ''; save('build'+s,build(nar)); save('learn'+s,learn(nar)); save('experience'+s,exp(nar)); save('creator'+s,creator(nar)); save('end'+s,end(nar))
     buttons()
+    for k,a,b in TITLES:
+        for th in T: _,v=title(k,a,b,th); save(f'title-{k}-{th}',v)

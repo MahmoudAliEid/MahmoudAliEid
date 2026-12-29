@@ -18,7 +18,7 @@ I'm a full-stack software engineer from Egypt. For 3+ years I've been building s
 <a href="mailto:mahmoud.ali.spider@gmail.com"><img src="assets/go-email.svg" width="40" height="40" alt="Email"></a>
 </p>
 
-### What I build
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="assets/title-build-dark.svg"><img src="assets/title-build-light.svg" height="44" alt="What I build"></picture></h3>
 
 <p><picture>
   <source media="(max-width: 600px)" srcset="assets/build-mobile.svg">
@@ -27,14 +27,14 @@ I'm a full-stack software engineer from Egypt. For 3+ years I've been building s
 
 Also dashboards, company websites, a marketplace, and the APIs behind them. [Watch the recorded demos](https://docs.google.com/document/d/1O8_r6Mqc8qTh2ZAXhKDituDF2FgpyA1K4Rcpez4hFZY).
 
-### Where I've worked
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="assets/title-work-dark.svg"><img src="assets/title-work-light.svg" height="44" alt="Where I've worked"></picture></h3>
 
 <p><picture>
   <source media="(max-width: 600px)" srcset="assets/experience-mobile.svg">
   <img src="assets/experience.svg" width="100%" alt="IZO MENA, frontend developer, August 2023 to April 2024. Raya IT, frontend developer, May 2024 to February 2025. Future of Egypt, frontend then full-stack, March 2025 to May 2026. Alpha OMQ, full-stack developer, May to December 2026, building an ERP from scratch in a team of 3 developers.">
 </picture></p>
 
-### What I work with
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="assets/title-tools-dark.svg"><img src="assets/title-tools-light.svg" height="44" alt="What I work with"></picture></h3>
 
 <p><picture>
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/keys-dark-mobile.svg">
@@ -43,14 +43,14 @@ Also dashboards, company websites, a marketplace, and the APIs behind them. [Wat
   <img src="assets/keys-light.svg" width="100%" alt="Front end: React, Next.js, Angular, Vue, TypeScript, JavaScript, Redux, Tailwind, MUI, Vite, HTML, CSS, Sass, Bootstrap, Zustand. Back end: Node.js, NestJS, Express, .NET, C#, GraphQL, RabbitMQ. Data: PostgreSQL, MongoDB, Redis, MySQL, Prisma. DevOps: Docker, GitHub Actions, Git, GitHub, Vercel, Sentry. Testing: Jest, Playwright, Postman.">
 </picture></p>
 
-### What I'm learning now
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="assets/title-learn-dark.svg"><img src="assets/title-learn-light.svg" height="44" alt="What I'm learning now"></picture></h3>
 
 <p><picture>
   <source media="(max-width: 600px)" srcset="assets/learn-mobile.svg">
   <img src="assets/learn.svg" width="100%" alt="AI integration, RAG systems, AI agents, and workflows and automation.">
 </picture></p>
 
-### On GitHub
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="assets/title-github-dark.svg"><img src="assets/title-github-light.svg" height="44" alt="My year on GitHub"></picture></h3>
 
 <p><picture>
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="https://raw.githubusercontent.com/MahmoudAliEid/MahmoudAliEid/output/snake-dark-mobile.svg">
@@ -66,14 +66,14 @@ Also dashboards, company websites, a marketplace, and the APIs behind them. [Wat
   <img src="https://raw.githubusercontent.com/MahmoudAliEid/MahmoudAliEid/output/stats-light.svg" width="100%" alt="My GitHub numbers: contributions, stars, public repos, streaks, the last 12 months and languages.">
 </picture></p>
 
-### Off GitHub
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="assets/title-creator-dark.svg"><img src="assets/title-creator-light.svg" height="44" alt="And when I teach"></picture></h3>
 
 <p><a href="https://www.instagram.com/mahmoudalitech"><picture>
   <source media="(max-width: 600px)" srcset="assets/creator-mobile.svg">
   <img src="assets/creator.svg" width="100%" alt="I also teach programming and AI in Arabic, as mahmoudalitech on Instagram, TikTok and YouTube.">
 </picture></a></p>
 
-### Let's work together
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="assets/title-together-dark.svg"><img src="assets/title-together-light.svg" height="44" alt="Let's work together"></picture></h3>
 
 I enjoy joining a team with a real product to build, and I'm happy to help on open-source projects. I'm especially interested in products that use AI agents, RAG and automation. Write to me at [mahmoud.ali.spider@gmail.com](mailto:mahmoud.ali.spider@gmail.com).
 
