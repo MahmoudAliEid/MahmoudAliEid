@@ -1,0 +1,3 @@
+Technology icons: tandpfun/skill-icons (MIT) and devicon (MIT). Facebook icon: Simple Icons (CC0).
+Fonts: Plus Jakarta Sans, Fustat and JetBrains Mono (SIL Open Font License).
+The logos are trademarks of their owners and are used only to name the technologies.
